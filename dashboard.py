@@ -1,4 +1,3 @@
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -8,11 +7,8 @@ import json
 from collections import Counter
 
 def _secret(section, key):
-    """Lit depuis st.secrets (local) ou variables d'env (Render)."""
-    try:
-        return st.secrets[section][key]
-    except Exception:
-        return os.environ.get(f"APP_{section.upper()}_{key.upper()}", "").strip()
+    """Lit depuis st.secrets."""
+    return st.secrets[section][key]
 
 # ─── Config ────────────────────────────────────────────────────────────────────
 st.set_page_config(
